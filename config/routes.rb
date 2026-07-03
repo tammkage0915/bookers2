@@ -1,14 +1,14 @@
 Rails.application.routes.draw do
   root to: "homes#top"
   get "home/about", to: "homes#about", as: "about"
+
+  get  '/users/sign_in', to: 'sessions#new',    as: :new_session
+  post '/users/sign_in', to: 'sessions#create', as: :session
   resources :books, only: [:index, :show, :edit, :create, :update, :destroy]
   
-  resources :users, only: [:index, :new, :create, :show, :edit, :update] , path_names: { new: 'sign_up'} do
-    collection do
-      get  'sign_in', to: 'sessions#new', as: :new_session
-      post 'sign_in', to: 'sessions#create', as: :session
-    end
-  end
+  resources :users, only: [:index, :new, :create, :show, :edit, :update] , path_names: { new: 'sign_up'}
+
+  
 
   delete "users/sign_out", to: "sessions#destroy", as: :destroy_session
   

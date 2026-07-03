@@ -1,4 +1,7 @@
 class BooksController < ApplicationController
+
+  before_action :is_matching_login_user, only: [:edit, :update]
+
   def new
     @book = Book.new
   end
@@ -15,6 +18,7 @@ class BooksController < ApplicationController
   end
 
   def edit
+    is_matching_login_user
     @book = Book.find(params[:id])
   end
 
@@ -31,6 +35,7 @@ class BooksController < ApplicationController
   end
 
   def update
+    is_matching_login_user
     @book = Book.find(params[:id])
     if @book.update(book_params)
       redirect_to book_path(@book), notice: "You have updated book successfully."
@@ -47,7 +52,21 @@ class BooksController < ApplicationController
 
   private
 
+  def correct_book
+    @book = Book.find(params[:id])
+    unless @book.user == Current.user
+      redirect_to books_path
+    end
+  end
+
   def book_params
     params.require(:book).permit(:title, :body)
+  end
+
+  def is_matching_login_user
+    user = User.find(params[:id])
+    unless user.id == Current.user.id
+      redirect_to new_session_path
+    end
   end
 end

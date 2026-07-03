@@ -2,15 +2,15 @@
   
   <h2>Log in</h2>
 
-  <%= form_with url: session_users_path, local: true do |form| %>
+  <%= form_with url: new_session_path, local: true do |form| %>
     
     <div>
       <label for="user_name">Name</label><br>
-      <%= form.text_field :name, required: true, autofocus: true, autocomplete: "username", placeholder: "Enter your name", value: params[:name] %><br>
+      <%= form.text_field :name, autofocus: true, autocomplete: "username", placeholder: "Enter your name", value: params[:name] %><br>
     </div>
     <div>
       <label for="user_password">Password</label><br>
-      <%= form.password_field :password, required: true, autocomplete: "current-password", placeholder: "Enter your password" %><br>
+      <%= form.password_field :password, autocomplete: "current-password", placeholder: "Enter your password" %><br>
     </div>
     <br>
     <div class="actions mb-3">

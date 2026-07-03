@@ -2,6 +2,7 @@ class UsersController < ApplicationController
 
   include Authentication
   allow_unauthenticated_access only: [:new, :create]
+  before_action :is_matching_login_user, only: [:edit, :update]
 
   def new
     @user = User.new
@@ -29,10 +30,12 @@ class UsersController < ApplicationController
   end
 
   def edit
+    is_matching_login_user
     @user = User.find(params[:id])
   end
 
   def update
+    is_matching_login_user
     @user = User.find(params[:id])
     if @user.update(user_params)
       redirect_to user_path(@user), notice: "You have updated user successfully."
@@ -42,6 +45,20 @@ class UsersController < ApplicationController
   end
 
   private
+
+  def correct_user
+    @user = User.find(params[:id])
+    unless @user == Current.user
+      redirect_to books_path
+    end
+  end
+
+  def is_matching_login_user
+    user = User.find(params[:id])
+    unless user.id == Current.user.id
+      redirect_to users_path(@user)
+    end
+  end
 
   def user_params
     params.require(:user).permit(:name, :email_address, :password, :password_confirmation, :introduction, :profile_image)
