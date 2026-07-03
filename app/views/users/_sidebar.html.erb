@@ -16,7 +16,7 @@
     </tr>
     <tr>
       <th>introduction</th>
-      <td></td>
+      <td><%= user.introduction %></td>
     </tr>
   </tbody>
 </table>
@@ -31,12 +31,12 @@
 <%= form_with model: book, url: books_path, local: true do |form| %>
   <div class="mb-3">
     <%= form.label :title, "Title", class: "form-label" %>
-    <%= form.text_field :title, class: "form-control", id: "book_title", required: true %>
+    <%= form.text_field :title, class: "form-control", id: "book_title" %>
   </div>
 
   <div class="mb-3">
     <%= form.label :body, "Opinion", class: "form-label" %>
-    <%= form.text_area :body, class: "form-control", id: "book_body", required: true %>
+    <%= form.text_area :body, class: "form-control", id: "book_body" %>
   </div>
 
   <div class="mb-3">

@@ -3,7 +3,7 @@ Rails.application.routes.draw do
   get "home/about", to: "homes#about", as: "about"
   resources :books, only: [:index, :show, :edit, :create, :update, :destroy]
   
-  resources :users, only: [:new, :create, :show, :edit] , path_names: { new: 'sign_up'} do
+  resources :users, only: [:index, :new, :create, :show, :edit, :update] , path_names: { new: 'sign_up'} do
     collection do
       get  'sign_in', to: 'sessions#new', as: :new_session
       post 'sign_in', to: 'sessions#create', as: :session

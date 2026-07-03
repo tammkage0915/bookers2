@@ -1,4 +1,5 @@
 class User < ApplicationRecord
+  validates :email_address, presence: true, uniqueness: true
   has_secure_password
   has_many :sessions, dependent: :destroy
   has_many :books, dependent: :destroy
@@ -6,6 +7,9 @@ class User < ApplicationRecord
   normalizes :email_address, with: ->(e) { e.strip.downcase }
 
   has_one_attached :profile_image
+
+  validates :name, presence: true, length: { minimum: 2, maximum: 200 }, uniqueness: true
+  validates :introduction, length: { maximum: 50 }
 
   def get_profile_image(width, height)
     unless profile_image.attached?

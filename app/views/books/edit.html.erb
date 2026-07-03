@@ -3,16 +3,27 @@
     <div class="col-sm-12 col-md-8 col-lg-6 mx-auto">
       
       <h2>Editing Book</h2>
+
+      <% if @book && @book.errors.any? %>
+        <div>
+          <h3><%= @book.errors.count %> errors prohibited this obj from being saved:</h3>
+          <ul>
+            <% @book.errors.full_messages.each do |message| %>
+              <li><%= message %></li>
+            <% end %>
+          </ul>
+        </div>
+      <% end %>
       
       <%= form_with model: @book, local: true do |form| %>
         <div class="mb-3">
           <%= form.label :title, "Title", class: "form-label" %>
-          <%= form.text_field :title, class: "form-control", id: "book_title", required: true %>
+          <%= form.text_field :title, class: "form-control", id: "book_title" %>
         </div>
 
         <div class="mb-3">
           <%= form.label :body, "Opinion", class: "form-label" %>
-          <%= form.text_area :body, class: "form-control", id: "book_body", required: true %>
+          <%= form.text_area :body, class: "form-control", id: "book_body" %>
         </div>
 
         <div class="mb-3">

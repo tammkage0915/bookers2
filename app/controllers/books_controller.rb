@@ -6,6 +6,7 @@ class BooksController < ApplicationController
   def index
     @books = Book.all
     @book = Book.new
+    @user = Current.user
   end
 
   def show
@@ -23,6 +24,7 @@ class BooksController < ApplicationController
     if @book.save
       redirect_to book_path(@book), notice: "You have created book successfully."
     else
+      @user = Current.user
       @books = Book.all
       render "users/show", status: :unprocessable_entity
     end
