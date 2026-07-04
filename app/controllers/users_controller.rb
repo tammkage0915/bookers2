@@ -56,7 +56,7 @@ class UsersController < ApplicationController
   def is_matching_login_user
     user = User.find(params[:id])
     unless user.id == Current.user.id
-      redirect_to users_path(@user)
+      redirect_to user_path(Current.user)
     end
   end
 

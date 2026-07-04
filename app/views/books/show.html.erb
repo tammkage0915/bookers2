@@ -1,4 +1,4 @@
-<div class="mt-5 ms-3">
+<div class="container px-5 px-sm-0">
 
   <% if @book && @book.errors.any? %>
     <div>
@@ -10,7 +10,7 @@
       </ul>
     </div>
   <% end %>
-  <div class="row me-3">
+  <div class="row">
 
     <div class="col-md-3">
       <%= render "users/sidebar", user: @user, book: Book.new %>
